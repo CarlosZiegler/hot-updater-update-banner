@@ -1,0 +1,72 @@
+{
+  "name": "hot-updater-update-banner",
+  "version": "0.1.0",
+  "description": "An \"update ready, restart\" banner for Hot Updater OTA updates in React Native and Expo apps, as a Hot Updater client plugin.",
+  "license": "MIT",
+  "author": "Carlos Ziegler",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarlosZiegler/hot-updater-update-banner.git"
+  },
+  "homepage": "https://github.com/CarlosZiegler/hot-updater-update-banner#readme",
+  "bugs": "https://github.com/CarlosZiegler/hot-updater-update-banner/issues",
+  "keywords": [
+    "hot-updater",
+    "hot-updater-plugin",
+    "react-native",
+    "expo",
+    "ota",
+    "over-the-air",
+    "update-banner"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./plugin": {
+      "types": "./lib/plugin.d.ts",
+      "default": "./lib/plugin.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/**/*.typecheck.ts",
+    "skills",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "pnpm run build"
+  },
+  "peerDependencies": {
+    "@hot-updater/protocol": ">=1.2.0 <2",
+    "react": ">=18",
+    "react-native": ">=0.74"
+  },
+  "devDependencies": {
+    "@hot-updater/protocol": "1.2.11",
+    "@hot-updater/react-native": "1.2.11",
+    "@types/react": "19.3.4",
+    "@types/react-test-renderer": "19.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-test-renderer": "19.3.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@11.28.8",
+  "engines": {
+    "node": ">=22"
+  }
+}

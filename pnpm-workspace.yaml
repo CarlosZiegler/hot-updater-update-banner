@@ -1,0 +1,4 @@
+# Supply-chain quarantine: no version younger than two days enters resolution,
+# transitive ones included.
+minimumReleaseAge: 2880
+allowBuilds: {}
